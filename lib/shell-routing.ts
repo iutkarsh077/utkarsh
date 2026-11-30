@@ -10,6 +10,7 @@ const APP_ROUTE_SEGMENTS = {
   messages: "messages",
   notes: "notes",
   blog: "blog",
+  "ai-daily": "ai-daily",
   iterm: "iterm",
   games: "games",
   finder: "finder",

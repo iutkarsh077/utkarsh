@@ -26,6 +26,11 @@ a macos sierra 10.12 themed desktop with:
 - shareable urls at `/blog/{slug}` with seo metadata, json-ld, and sitemap entries
 - works on desktop (window) and mobile (list → article)
 
+**ai daily** - a daily edition of ai & tech news and it job openings, for email subscribers
+- a scheduled claude task researches the day's news and jobs and publishes them through a key-protected api (see `docs/ai-daily.md`)
+- visitors subscribe with their email (double opt-in via gmail smtp + nodemailer) to unlock the content
+- subscribers also get each edition by email, with one-click unsubscribe
+
 **messages** - imessage clone with ai-powered conversations
 - chat with ai contacts that have unique personalities (powered by gpt)
 - message reactions and sound effects
@@ -180,6 +185,11 @@ NEXT_PUBLIC_SITE_URL="http://localhost:3000"
 # MONGODB_URI="mongodb+srv://<user>:<password>@<cluster>/?retryWrites=true&w=majority"
 # MONGODB_DB="portfolio_blog"
 # BLOG_API_KEY="<random string, at least 32 characters>"
+
+# ai daily (optional - uses the same MONGODB_URI; publishes with AI_DAILY_API_KEY or BLOG_API_KEY)
+# SMTP_USER="you@gmail.com"
+# SMTP_PASS="<16-character gmail app password>"
+# AI_DAILY_API_KEY="<random string, at least 32 characters>"
 ```
 
 ## install dependencies

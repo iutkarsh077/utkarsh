@@ -50,6 +50,8 @@ const STORAGE_KEYS = {
   MESSAGES_CONVERSATION: "messages-conversation",
   BLOG_SELECTED: "blog-selected-slug",
   BLOG_POSTS_CACHE: "blog-posts-cache",
+  AI_DAILY_SELECTED: "ai-daily-selected-date",
+  AI_DAILY_TAB: "ai-daily-tab",
   WEATHER_SELECTED_CITY: "weather-selected-city",
   WEATHER_DATA_CACHE: "weather-data-cache",
   // Local storage (durable user content)
@@ -628,6 +630,58 @@ export function clearBlogState(): void {
 }
 
 // ============================================================================
+// AI Daily Persistence
+// ============================================================================
+
+/** Selected edition date for AI Daily (per tab; cleared when AI Daily closes). */
+export function loadAiDailySelectedDate(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return sessionStorage.getItem(STORAGE_KEYS.AI_DAILY_SELECTED);
+  } catch {
+    return null;
+  }
+}
+
+export function saveAiDailySelectedDate(date: string | null): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (date) sessionStorage.setItem(STORAGE_KEYS.AI_DAILY_SELECTED, date);
+    else sessionStorage.removeItem(STORAGE_KEYS.AI_DAILY_SELECTED);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function loadAiDailyTab(): "news" | "jobs" {
+  if (typeof window === "undefined") return "news";
+  try {
+    return sessionStorage.getItem(STORAGE_KEYS.AI_DAILY_TAB) === "jobs" ? "jobs" : "news";
+  } catch {
+    return "news";
+  }
+}
+
+export function saveAiDailyTab(tab: "news" | "jobs"): void {
+  if (typeof window === "undefined") return;
+  try {
+    sessionStorage.setItem(STORAGE_KEYS.AI_DAILY_TAB, tab);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function clearAiDailyState(): void {
+  if (typeof window === "undefined") return;
+  try {
+    sessionStorage.removeItem(STORAGE_KEYS.AI_DAILY_SELECTED);
+    sessionStorage.removeItem(STORAGE_KEYS.AI_DAILY_TAB);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+// ============================================================================
 // Weather Persistence
 // ============================================================================
 
@@ -891,6 +945,9 @@ export function clearAppState(appId: string): void {
     case "blog":
       clearBlogState();
       break;
+    case "ai-daily":
+      clearAiDailyState();
+      break;
     case "weather":
       clearWeatherState();
       break;
@@ -912,6 +969,7 @@ export function clearAllAppState(): void {
   clearNotesState();
   clearMessagesState();
   clearBlogState();
+  clearAiDailyState();
   clearWeatherState();
   clearItermStorage();
   clearCampaignLevels();

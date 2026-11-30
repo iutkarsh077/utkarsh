@@ -75,6 +75,7 @@ const CalendarApp = dynamic(() => import("@/components/apps/calendar/calendar-ap
 const WeatherApp = dynamic(() => import("@/components/apps/weather/weather-app").then(m => ({ default: m.WeatherApp })));
 const MusicApp = dynamic(() => import("@/components/apps/music/music-app").then(m => ({ default: m.MusicApp })));
 const BlogApp = dynamic(() => import("@/components/apps/blog/blog-app").then(m => ({ default: m.BlogApp })));
+const AiDailyApp = dynamic(() => import("@/components/apps/ai-daily/ai-daily-app").then(m => ({ default: m.AiDailyApp })));
 const GamesApp = dynamic(() => import("@/components/apps/games").then(m => ({ default: m.GamesApp })));
 const TextEditWindow = dynamic(() => import("@/components/apps/textedit").then(m => ({ default: m.TextEditWindow })));
 const PreviewWindow = dynamic(() => import("@/components/apps/preview").then(m => ({ default: m.PreviewWindow })));
@@ -988,6 +989,10 @@ function DesktopContent({
 
           <Window appId="blog">
             <BlogApp inShell={true} />
+          </Window>
+
+          <Window appId="ai-daily">
+            <AiDailyApp inShell={true} />
           </Window>
 
           <Window appId="messages" keepMountedWhenMinimized={true}>
