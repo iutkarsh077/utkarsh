@@ -1,0 +1,55 @@
+# Publishes a blog post to the live site's /api/blog endpoint.
+#
+# Triggered by a repository_dispatch event (type "publish-blog-post") whose
+# client_payload.post is the JSON body described in docs/blog.md. The post is
+# never committed: it travels in the event payload and is sent straight to the
+# site with the BLOG_API_KEY repository secret.
+#
+# Required secret:  BLOG_API_KEY  (same value as in Vercel)
+# Optional variable: BLOG_SITE_URL (defaults to https://utkarsh-human.vercel.app)
+
+name: Publish blog post
+
+on:
+  repository_dispatch:
+    types: [publish-blog-post]
+
+permissions: {}
+
+concurrency:
+  group: publish-blog-post
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send post to the site
+        env:
+          BLOG_API_KEY: ${{ secrets.BLOG_API_KEY }}
+          SITE_URL: ${{ vars.BLOG_SITE_URL || 'https://utkarsh-human.vercel.app' }}
+          POST_JSON: ${{ toJSON(github.event.client_payload.post) }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BLOG_API_KEY}" ]; then
+            echo "::error::BLOG_API_KEY secret is not set"; exit 1
+          fi
+          if [ "${POST_JSON}" = "null" ]; then
+            echo "::error::client_payload.post is missing"; exit 1
+          fi
+          printf '%s' "${POST_JSON}" > post.json
+          echo "Publishing: $(jq -r '.title' post.json)"
+
+          status=$(curl -sS -o response.json -w '%{http_code}' \
+            -X POST "${SITE_URL%/}/api/blog" \
+            -H "Authorization: Bearer ${BLOG_API_KEY}" \
+            -H "Content-Type: application/json" \
+            --data-binary @post.json)
+
+          echo "HTTP ${status}"
+          cat response.json; echo
+          if [ "${status}" != "201" ]; then
+            echo "::error::Publishing failed with HTTP ${status}"; exit 1
+          fi
+          echo "### Published ${SITE_URL%/}$(jq -r '.url' response.json)" >> "$GITHUB_STEP_SUMMARY"
