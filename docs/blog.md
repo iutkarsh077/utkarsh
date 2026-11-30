@@ -61,6 +61,21 @@ curl -X POST https://utkarsh-human.vercel.app/api/blog \
   -d '{"title":"Hello","content":"…","category":"projects"}'
 ```
 
+## Publishing via GitHub Actions
+
+`.github/workflows/publish-blog-post.yml` publishes a post without storing it in
+the repo. Send a `repository_dispatch` event with the post as `client_payload.post`:
+
+```bash
+gh api repos/iutkarsh077/utkarsh/dispatches \
+  -f event_type=publish-blog-post \
+  -F 'client_payload[post][title]=Hello' ...
+```
+
+The workflow reads the `BLOG_API_KEY` repository secret (Settings → Secrets and
+variables → Actions) and POSTs to `/api/blog`. Set the optional `BLOG_SITE_URL`
+repository variable to publish somewhere other than the production site.
+
 ## Rendering
 
 - `/blog` and `/blog/{slug}` are ISR pages (5 min) with a server-rendered,
