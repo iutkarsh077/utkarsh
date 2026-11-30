@@ -84,3 +84,18 @@ repository variable to publish somewhere other than the production site.
   is not rendered.
 - Selected post is per-tab view state (`sessionStorage`, cleared on close);
   the post list is cached in `sessionStorage` for instant reopen.
+
+## Search and AI discoverability (SEO / AEO)
+
+- `robots.txt` explicitly allows AI crawlers and assistants (GPTBot, OAI-SearchBot,
+  ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot,
+  Google-Extended, …). Keep that list in `app/robots.ts` current.
+- `/llms.txt` is a markdown map of the site and every post; `/llms-full.txt` holds
+  the full text of recent posts. Both follow https://llmstxt.org.
+- `/blog/{slug}.md` serves a post as clean markdown (rewritten to `/blog-md/{slug}`,
+  `noindex`, canonical link header to the HTML page).
+- `/rss.xml` is an RSS 2.0 feed linked from the blog pages.
+- Post pages ship `BlogPosting`, `BreadcrumbList` and, when the post has a
+  `## FAQ` section with `###` questions, `FAQPage` JSON-LD (`lib/blog/seo.ts`),
+  plus a semantic server-rendered HTML copy of the article.
+- Publishing or deleting a post revalidates all of the above.

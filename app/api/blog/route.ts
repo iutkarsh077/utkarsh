@@ -74,6 +74,9 @@ export async function POST(request: NextRequest) {
     revalidatePath("/blog");
     revalidatePath(`/blog/${post.slug}`);
     revalidatePath("/sitemap.xml");
+    revalidatePath("/llms.txt");
+    revalidatePath("/llms-full.txt");
+    revalidatePath("/rss.xml");
     return NextResponse.json(
       { ok: true, slug: post.slug, url: `/blog/${post.slug}`, publishedAt: post.publishedAt },
       { status: 201 }
