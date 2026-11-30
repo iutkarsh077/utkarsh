@@ -122,7 +122,7 @@ export function SubscribeGate({ isMobile, newsCount, jobCount }: SubscribeGatePr
                 </p>
               )}
               <p className="mt-3 text-xs text-muted-foreground">
-                Already subscribed? Enter your email to unlock this device. Unsubscribe anytime from any email.
+                Already subscribed? Enter your email to unlock this device. No spam: we only email you to confirm.
               </p>
             </>
           )}

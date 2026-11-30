@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { ThemeProvider } from "@/components/theme-provider";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
@@ -54,6 +55,9 @@ export const viewport: Viewport = {
   interactiveWidget: "resizes-content",
 };
 
+/** Google Tag Manager container (loads Google Analytics and any other tags set up in GTM). */
+const GTM_ID = "GTM-MNTFWSQF";
+
 export default function RootLayout({
   children,
 }: {
@@ -77,6 +81,14 @@ export default function RootLayout({
         />
       </head>
       <body className="h-dvh">
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -89,6 +101,10 @@ export default function RootLayout({
             </AudioProvider>
           </SystemSettingsProvider>
         </ThemeProvider>
+        <Script id="google-tag-manager" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
+        </Script>
       </body>
     </html>
   );

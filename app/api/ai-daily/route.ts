@@ -38,8 +38,8 @@ export async function GET(request: NextRequest) {
 }
 
 /**
- * Private: publish (or replace) one day's edition, then email active
- * subscribers once per date. Requires `Authorization: Bearer <AI_DAILY_API_KEY or BLOG_API_KEY>`.
+ * Private: publish (or replace) one day's edition. Subscribers are NOT emailed
+ * unless the request sets "notify": true (then once per date). Requires `Authorization: Bearer <AI_DAILY_API_KEY or BLOG_API_KEY>`.
  */
 export async function POST(request: NextRequest) {
   const identity = getClientIdentity(request);
@@ -80,12 +80,13 @@ export async function POST(request: NextRequest) {
   revalidatePath("/ai-daily");
   revalidatePath("/sitemap.xml");
 
-  // Email subscribers once per date (pass "notify": false to skip, "resendEmail": true to send again).
-  const notify = parsed.body.notify !== false;
+  // Emailing is opt-in per request: "notify": true emails active subscribers once per date,
+  // "resendEmail": true sends that date again. By default nothing is emailed.
+  const notify = parsed.body.notify === true;
   const resend = parsed.body.resendEmail === true;
   const email = { attempted: 0, sent: 0, failed: 0, skippedReason: undefined as string | undefined };
 
-  if (!notify) email.skippedReason = "notify was false";
+  if (!notify) email.skippedReason = "emailing is off (send \"notify\": true to email subscribers)";
   else if (result.alreadyEmailed && !resend) email.skippedReason = "this date was already emailed";
   else if (!isMailConfigured()) email.skippedReason = "SMTP_USER / SMTP_PASS are not configured";
   else {
