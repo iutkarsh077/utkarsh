@@ -5,7 +5,7 @@ import { listDigestSummariesSafe } from "@/lib/ai-daily/server";
 export const revalidate = 300;
 
 const description =
-  "AI Daily by Utkarsh Singh: new AI models and tools, tech news and fresh IT job openings in India and remote, collected every morning. Free for subscribers.";
+  "AI Daily by Utkarsh Singh: new AI models and tools, tech news and fresh IT job openings in India and remote, with a new edition every 3 days. Free for subscribers.";
 
 export const metadata: Metadata = {
   title: "AI Daily",
