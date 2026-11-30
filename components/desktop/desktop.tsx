@@ -44,6 +44,7 @@ import {
   getUntitledTextEditPath,
 } from "@/lib/textedit-documents";
 import {
+  loadBlogSelectedSlug,
   loadNotesSelectedSlug,
   loadWeatherTemperatureUnit,
   saveMessagesConversation,
@@ -73,6 +74,7 @@ const PhotosApp = dynamic(() => import("@/components/apps/photos/photos-app").th
 const CalendarApp = dynamic(() => import("@/components/apps/calendar/calendar-app").then(m => ({ default: m.CalendarApp })));
 const WeatherApp = dynamic(() => import("@/components/apps/weather/weather-app").then(m => ({ default: m.WeatherApp })));
 const MusicApp = dynamic(() => import("@/components/apps/music/music-app").then(m => ({ default: m.MusicApp })));
+const BlogApp = dynamic(() => import("@/components/apps/blog/blog-app").then(m => ({ default: m.BlogApp })));
 const GamesApp = dynamic(() => import("@/components/apps/games").then(m => ({ default: m.GamesApp })));
 const TextEditWindow = dynamic(() => import("@/components/apps/textedit").then(m => ({ default: m.TextEditWindow })));
 const PreviewWindow = dynamic(() => import("@/components/apps/preview").then(m => ({ default: m.PreviewWindow })));
@@ -530,6 +532,7 @@ function DesktopContent({
       context: "desktop",
       currentPathname: window.location.pathname,
       noteSlug: getNotesSlugForRouting(),
+      blogSlug: loadBlogSelectedSlug(),
       filePath,
     });
     if (nextUrl) {
@@ -721,6 +724,7 @@ function DesktopContent({
       context: "desktop",
       currentPathname: window.location.pathname,
       noteSlug: getNotesSlugForRouting(),
+      blogSlug: loadBlogSelectedSlug(),
     });
     if (nextUrl) {
       setUrl(nextUrl);
@@ -980,6 +984,10 @@ function DesktopContent({
         <>
           <Window appId="notes">
             <NotesApp inShell={true} initialSlug={initialNoteSlug} />
+          </Window>
+
+          <Window appId="blog">
+            <BlogApp inShell={true} />
           </Window>
 
           <Window appId="messages" keepMountedWhenMinimized={true}>

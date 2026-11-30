@@ -15,6 +15,9 @@ import {
 const NotesApp = dynamic(() => import("@/components/apps/notes/notes-app").then((mod) => mod.NotesApp), {
   ssr: false,
 });
+const BlogApp = dynamic(() => import("@/components/apps/blog/blog-app").then((mod) => mod.BlogApp), {
+  ssr: false,
+});
 const MessagesApp = dynamic(
   () => import("@/components/apps/messages/messages-app").then((mod) => mod.MessagesApp),
   { ssr: false }
@@ -83,6 +86,7 @@ export function MobileShell({ initialApp, initialNoteSlug, initialNote }: Mobile
             initialNote={activeNoteSlug === initialNoteSlug ? initialNote : undefined}
           />
         )}
+        {activeAppId === "blog" && <BlogApp isMobile={true} inShell={false} />}
         {activeAppId === "messages" && (
           <MessagesApp
             isMobile={true}

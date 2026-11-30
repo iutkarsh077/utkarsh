@@ -48,6 +48,8 @@ const STORAGE_KEYS = {
   MUSIC_SHOW_CONTENT: "music-show-content",
   NOTES_SELECTED: "notes-selected-slug",
   MESSAGES_CONVERSATION: "messages-conversation",
+  BLOG_SELECTED: "blog-selected-slug",
+  BLOG_POSTS_CACHE: "blog-posts-cache",
   WEATHER_SELECTED_CITY: "weather-selected-city",
   WEATHER_DATA_CACHE: "weather-data-cache",
   // Local storage (durable user content)
@@ -570,6 +572,62 @@ export function clearMessagesState(): void {
 }
 
 // ============================================================================
+// Blog Persistence
+// ============================================================================
+
+/** Selected post slug for the Blog app (per tab; cleared when Blog closes). */
+export function loadBlogSelectedSlug(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return sessionStorage.getItem(STORAGE_KEYS.BLOG_SELECTED);
+  } catch {
+    return null;
+  }
+}
+
+export function saveBlogSelectedSlug(slug: string | null): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (slug) sessionStorage.setItem(STORAGE_KEYS.BLOG_SELECTED, slug);
+    else sessionStorage.removeItem(STORAGE_KEYS.BLOG_SELECTED);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+/** Session cache of the post list so reopening Blog renders instantly. */
+export function loadBlogPostsCache<T>(): T[] | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const saved = sessionStorage.getItem(STORAGE_KEYS.BLOG_POSTS_CACHE);
+    if (!saved) return null;
+    const parsed: unknown = JSON.parse(saved);
+    return Array.isArray(parsed) ? (parsed as T[]) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveBlogPostsCache<T>(posts: T[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    sessionStorage.setItem(STORAGE_KEYS.BLOG_POSTS_CACHE, JSON.stringify(posts));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function clearBlogState(): void {
+  if (typeof window === "undefined") return;
+  try {
+    // Keep BLOG_POSTS_CACHE so the list renders instantly on reopen.
+    sessionStorage.removeItem(STORAGE_KEYS.BLOG_SELECTED);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+// ============================================================================
 // Weather Persistence
 // ============================================================================
 
@@ -830,6 +888,9 @@ export function clearAppState(appId: string): void {
     case "messages":
       clearMessagesState();
       break;
+    case "blog":
+      clearBlogState();
+      break;
     case "weather":
       clearWeatherState();
       break;
@@ -850,6 +911,7 @@ export function clearAllAppState(): void {
   clearMusicState();
   clearNotesState();
   clearMessagesState();
+  clearBlogState();
   clearWeatherState();
   clearItermStorage();
   clearCampaignLevels();
