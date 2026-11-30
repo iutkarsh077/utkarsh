@@ -138,7 +138,7 @@ export function blogIndexJsonLd(posts: BlogPostSummary[]): Record<string, unknow
     "@type": "Blog",
     name: `${siteConfig.name}'s Blog`,
     description:
-      "Simple, example-first posts on web development, tech news, DSA and interview prep, and lessons from real projects.",
+      "Simple, example-first posts on AI and agentic AI, web development, tech news, DSA and interview prep, and lessons from real projects.",
     url: `${siteConfig.url}/blog`,
     inLanguage: "en",
     author,
@@ -209,7 +209,7 @@ export function blogRssXml(posts: BlogPostSummary[]): string {
     <title>${escapeXml(`${siteConfig.name}'s Blog`)}</title>
     <link>${siteConfig.url}/blog</link>
     <atom:link href="${siteConfig.url}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>Simple, example-first posts on web development, tech news, DSA and real projects.</description>
+    <description>Simple, example-first posts on AI, web development, tech news, DSA and real projects.</description>
     <language>en</language>
 ${posts[0] ? `    <lastBuildDate>${new Date(posts[0].publishedAt).toUTCString()}</lastBuildDate>\n` : ""}${items}
   </channel>

@@ -7,7 +7,7 @@ import { blogIndexJsonLd, jsonLdScriptContent } from "@/lib/blog/seo";
 export const revalidate = 300;
 
 const description =
-  "Daily posts from Utkarsh Singh on web development, tech news, DSA and interview prep, and lessons from real projects.";
+  "Daily posts from Utkarsh Singh on AI and agentic AI, web development, tech news, DSA and interview prep, and lessons from real projects.";
 
 export const metadata: Metadata = {
   title: "Blog",

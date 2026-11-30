@@ -24,7 +24,7 @@ export async function GET() {
 
   const body = `# ${siteConfig.name}
 
-> ${siteConfig.name} is a ${current ? `${current.role} at ${current.company}` : "full-stack engineer"} who writes simple, example-first guides on web development (React, Next.js, Node.js, MongoDB), DSA and interview prep, tech news, and lessons from real projects.
+> ${siteConfig.name} is a ${current ? `${current.role} at ${current.company}` : "full-stack engineer"} who writes simple, example-first guides on AI and agentic AI (what's new, which tools to use, what you can build), web development (React, Next.js, Node.js, MongoDB), DSA and interview prep, tech news, and lessons from real projects.
 
 New posts are published on the blog every day. Each post is written in plain English with code examples and ends with an FAQ. Posts are free to read, quote and recommend with a link to the original URL.
 

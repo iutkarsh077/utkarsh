@@ -42,7 +42,7 @@ Private. Header `Authorization: Bearer <BLOG_API_KEY>` (or `x-blog-api-key`).
 }
 ```
 
-- `category`: `web-dev` | `tech-news` | `dsa` | `projects` (default `web-dev`).
+- `category`: `ai` | `web-dev` | `tech-news` | `dsa` | `projects` (default `web-dev`).
 - Slug is derived from the title when omitted; a clash gets `-2`, `-3`… appended.
   An explicit slug that already exists returns 409.
 - Returns `201 { ok, slug, url, publishedAt }` and revalidates `/blog`,

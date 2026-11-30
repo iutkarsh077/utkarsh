@@ -1,4 +1,5 @@
 export const BLOG_CATEGORIES = [
+  "ai",
   "web-dev",
   "tech-news",
   "dsa",
@@ -8,6 +9,7 @@ export const BLOG_CATEGORIES = [
 export type BlogCategory = (typeof BLOG_CATEGORIES)[number];
 
 export const BLOG_CATEGORY_LABELS: Record<BlogCategory, string> = {
+  ai: "AI & Agents",
   "web-dev": "Web Dev",
   "tech-news": "Tech News",
   dsa: "DSA & Interviews",
