@@ -1,0 +1,59 @@
+# Publishes one day's AI Daily edition to the live site's /api/ai-daily endpoint.
+#
+# Triggered by a repository_dispatch event (type "publish-ai-daily") whose
+# client_payload.digest is the JSON body described in docs/ai-daily.md. The
+# daily scheduled Claude task sends this event; nothing is committed to the repo.
+# Publishing also emails the edition to active subscribers (once per date).
+#
+# Required secret:  AI_DAILY_API_KEY, or BLOG_API_KEY (same value as in Vercel)
+# Optional variable: BLOG_SITE_URL (defaults to https://utkarsh-human.vercel.app)
+
+name: Publish AI Daily
+
+on:
+  repository_dispatch:
+    types: [publish-ai-daily]
+
+permissions: {}
+
+concurrency:
+  group: publish-ai-daily
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Send edition to the site
+        env:
+          API_KEY: ${{ secrets.AI_DAILY_API_KEY || secrets.BLOG_API_KEY }}
+          SITE_URL: ${{ vars.BLOG_SITE_URL || 'https://utkarsh-human.vercel.app' }}
+          DIGEST_JSON: ${{ toJSON(github.event.client_payload.digest) }}
+        run: |
+          set -euo pipefail
+          if [ -z "${API_KEY}" ]; then
+            echo "::error::Neither AI_DAILY_API_KEY nor BLOG_API_KEY secret is set"; exit 1
+          fi
+          if [ "${DIGEST_JSON}" = "null" ]; then
+            echo "::error::client_payload.digest is missing"; exit 1
+          fi
+          printf '%s' "${DIGEST_JSON}" > digest.json
+          echo "Publishing $(jq -r '.date // "today"' digest.json): $(jq -r '.headline' digest.json)"
+
+          status=$(curl -sS -o response.json -w '%{http_code}' --max-time 300 \
+            -X POST "${SITE_URL%/}/api/ai-daily" \
+            -H "Authorization: Bearer ${API_KEY}" \
+            -H "Content-Type: application/json" \
+            --data-binary @digest.json)
+
+          echo "HTTP ${status}"
+          cat response.json; echo
+          if [ "${status}" != "201" ] && [ "${status}" != "200" ]; then
+            echo "::error::Publishing failed with HTTP ${status}"; exit 1
+          fi
+          {
+            echo "### Published AI Daily for $(jq -r '.date' response.json)"
+            echo "$(jq -r '.news' response.json) stories, $(jq -r '.jobs' response.json) jobs."
+            echo "Email: $(jq -c '.email' response.json)"
+          } >> "$GITHUB_STEP_SUMMARY"
