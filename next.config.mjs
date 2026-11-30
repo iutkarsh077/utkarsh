@@ -28,7 +28,10 @@ const nextConfig = {
     ],
   },
   async rewrites() {
-    return [];
+    return [
+      // Markdown copy of each blog post for AI assistants: /blog/{slug}.md
+      { source: "/blog/:slug.md", destination: "/blog-md/:slug" },
+    ];
   },
   async redirects() {
     // Legacy note slugs that were publicly shared before /notes/* prefix was added.

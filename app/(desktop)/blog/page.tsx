@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AppShellPage } from "@/lib/desktop/app-shell-page";
 import { listBlogPostsSafe } from "@/lib/blog/server";
 import { BLOG_CATEGORY_LABELS } from "@/lib/blog/types";
+import { blogIndexJsonLd, jsonLdScriptContent } from "@/lib/blog/seo";
 
 export const revalidate = 300;
 
@@ -11,7 +12,10 @@ const description =
 export const metadata: Metadata = {
   title: "Blog",
   description,
-  alternates: { canonical: "/blog" },
+  alternates: {
+    canonical: "/blog",
+    types: { "application/rss+xml": [{ url: "/rss.xml", title: "Utkarsh Singh's Blog" }] },
+  },
   openGraph: {
     title: "Blog | Utkarsh Singh",
     description,
@@ -27,6 +31,7 @@ export default async function BlogPage() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScriptContent(blogIndexJsonLd(posts)) }} />
       {/* Server-rendered outline for search engines and assistive tech; the visible UI is the Blog app. */}
       <main className="sr-only" aria-label="Blog posts">
         <h1>Blog — Utkarsh Singh</h1>

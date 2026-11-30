@@ -55,6 +55,9 @@ export async function DELETE(request: NextRequest, { params }: RouteContext) {
     revalidatePath("/blog");
     revalidatePath(`/blog/${slug}`);
     revalidatePath("/sitemap.xml");
+    revalidatePath("/llms.txt");
+    revalidatePath("/llms-full.txt");
+    revalidatePath("/rss.xml");
     return NextResponse.json({ ok: true, slug });
   } catch (error) {
     console.error("[blog] DELETE /api/blog/[slug] failed", error);
