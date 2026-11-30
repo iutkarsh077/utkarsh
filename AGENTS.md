@@ -31,6 +31,7 @@ read before building, update when you ship:
 | `docs/document-apps.md` | TextEdit/Preview launch behavior or empty-state UX changes |
 | `docs/weather-scenes.md` | weather scene architecture, shared renderer behavior, or effect tuning changes |
 | `README.md` | new apps added or architecture changes |
+| `docs/blog.md` | blog API, storage, or publishing flow changes |
 
 ## conventions
 
@@ -41,6 +42,7 @@ read before building, update when you ship:
 - **menu system**: menus are mutually exclusive via `openMenu` state in `menu-bar.tsx`. panel-style menus follow the `status-menus.tsx` pattern. use `useClickOutside()` for dismissal
 - **app discoverability + availability**: define Dock, Finder, and mobile support policy in `lib/app-config.ts` (`showOnDockByDefault`, `showInFinderApplications`, and required `mobile.supported`). unsupported mobile apps use Notes as both their shell fallback and direct-route redirect, are hidden from Finder Applications on mobile, guard root plus catch-all routes with `redirectIfUnsupportedOnMobile()`, and do not retain mobile-only presenters or prop branches. avoid hardcoded app-id allow/deny lists in app components
 - **finder + document apps**: Finder is multi-window on desktop. keep per-window Finder browsing state inside the Finder window/app pair, and keep TextEdit/Preview launch roots aligned with `components/desktop/desktop.tsx`, route files, and `docs/document-apps.md`
+- **blog**: posts are server data in MongoDB (`lib/blog/server.ts`), never bundled into the client. the Blog app reads `/api/blog` and `/api/blog/{slug}`; writes require `BLOG_API_KEY`. `/blog/{slug}` is owned by the Blog app and preserved by `getShellUrlForApp("blog")`
 - **weather scenes**: weather visuals are shared between the weather app and notification center. use `components/apps/weather/weather-scene-effects.tsx` for scene rendering and `lib/weather.ts` for palettes/effect selection instead of duplicating scene markup
 
 <!-- BEGIN:nextjs-agent-rules -->

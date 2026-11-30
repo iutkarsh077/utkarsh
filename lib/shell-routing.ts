@@ -3,11 +3,13 @@ import { getMobileShellFallbackAppId } from "@/lib/app-availability";
 export const SHELL_DEFAULT_APP_ID = "notes";
 export const SHELL_DEFAULT_NOTE_SLUG = "about-me";
 export const SHELL_NOTES_ROOT_PATH = "/notes";
+export const SHELL_BLOG_ROOT_PATH = "/blog";
 
 const APP_ROUTE_SEGMENTS = {
   settings: "settings",
   messages: "messages",
   notes: "notes",
+  blog: "blog",
   iterm: "iterm",
   games: "games",
   finder: "finder",
@@ -26,6 +28,7 @@ type ShellContext = "desktop" | "mobile";
 interface ShellUrlOptions {
   context?: ShellContext;
   noteSlug?: string;
+  blogSlug?: string | null;
   currentPathname?: string;
   filePath?: string;
 }
@@ -80,6 +83,26 @@ export function getNotesRoute(noteSlug?: string): string {
   return `${SHELL_NOTES_ROOT_PATH}/${encodeURIComponent(noteSlug)}`;
 }
 
+export function isBlogDetailPathname(pathname: string): boolean {
+  return pathname.startsWith(`${SHELL_BLOG_ROOT_PATH}/`) && pathname.length > SHELL_BLOG_ROOT_PATH.length + 1;
+}
+
+export function getBlogSlugFromPathname(pathname: string): string | undefined {
+  if (!isBlogDetailPathname(pathname)) return undefined;
+  const slug = pathname.slice(`${SHELL_BLOG_ROOT_PATH}/`.length).split("/")[0];
+  if (!slug) return undefined;
+  try {
+    return decodeURIComponent(slug);
+  } catch {
+    return slug;
+  }
+}
+
+export function getBlogRoute(blogSlug?: string | null): string {
+  if (!blogSlug) return SHELL_BLOG_ROOT_PATH;
+  return `${SHELL_BLOG_ROOT_PATH}/${encodeURIComponent(blogSlug)}`;
+}
+
 export function getShellAppIdForContext(appId: string, context: ShellContext = "desktop"): string {
   if (context === "mobile") {
     return getMobileShellFallbackAppId(appId);
@@ -107,6 +130,14 @@ export function getShellUrlForApp(appId: string, options: ShellUrlOptions = {}):
     }
 
     return getNotesRoute(options.noteSlug);
+  }
+
+  if (appId === "blog") {
+    // The Blog app owns /blog/{slug}; keep whatever post URL it last set.
+    if (options.currentPathname && isBlogDetailPathname(options.currentPathname)) {
+      return options.currentPathname;
+    }
+    return getBlogRoute(options.blogSlug);
   }
 
   if (FILE_QUERY_PARAM_APPS.has(appId)) {

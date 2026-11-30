@@ -20,6 +20,12 @@ a macos sierra 10.12 themed desktop with:
 - image paste/upload support
 - swipe gestures on mobile
 
+**blog** - daily posts on web dev, tech news, dsa and projects
+- posts live in mongodb and are published through a key-protected api (see `docs/blog.md`)
+- sidebar with search and category filters, full markdown articles
+- shareable urls at `/blog/{slug}` with seo metadata, json-ld, and sitemap entries
+- works on desktop (window) and mobile (list → article)
+
 **messages** - imessage clone with ai-powered conversations
 - chat with ai contacts that have unique personalities (powered by gpt)
 - message reactions and sound effects
@@ -169,6 +175,11 @@ NEXT_PUBLIC_SITE_URL="http://localhost:3000"
 
 # github (optional - helps avoid rate limits for iterm/finder)
 # GITHUB_TOKEN="<your-github-token>"
+
+# blog (optional - without these the Blog app shows an empty state)
+# MONGODB_URI="mongodb+srv://<user>:<password>@<cluster>/?retryWrites=true&w=majority"
+# MONGODB_DB="portfolio_blog"
+# BLOG_API_KEY="<random string, at least 32 characters>"
 ```
 
 ## install dependencies

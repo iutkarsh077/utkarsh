@@ -468,3 +468,9 @@ html, body {
     animation: none;
   }
 }
+
+/* Blog app: links use the system blue instead of the Notes yellow. */
+.blog-article .markdown-body a,
+.blog-article .markdown-body table a {
+  color: #0a7cff;
+}

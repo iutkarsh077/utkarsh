@@ -75,7 +75,7 @@ Over the last 2+ years, I've:
 
 ## find me
 
-[LinkedIn](${portfolio.socials.linkedin}) · [GitHub](${portfolio.socials.github}) · [X](${portfolio.socials.twitter}) · [YouTube](${portfolio.socials.youtube}) · [Resume](${portfolio.socials.resume})
+[Blog](/blog) · [LinkedIn](${portfolio.socials.linkedin}) · [GitHub](${portfolio.socials.github}) · [X](${portfolio.socials.twitter}) · [YouTube](${portfolio.socials.youtube}) · [Resume](${portfolio.socials.resume})
 `,
   }),
   note({
@@ -129,6 +129,7 @@ ${portfolio.services
     created_at: "2026-09-04T12:00:00.000Z",
     content: `# quick links
 
+* [blog](/blog) — new post every day
 * [resume](${portfolio.socials.resume})
 * [github](${portfolio.socials.github})
 * [linkedin](${portfolio.socials.linkedin})
