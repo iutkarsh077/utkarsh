@@ -52,7 +52,8 @@ Subscribers only. `{ digest }`, or 401.
 
 ### `POST /api/ai-daily`
 Private. `Authorization: Bearer <AI_DAILY_API_KEY or BLOG_API_KEY>`. Inserts or
-replaces the edition for `date`, then emails active subscribers **once per date**.
+replaces the edition for `date`. **Subscribers are not emailed by default**; set
+`"notify": true` to email active subscribers (once per date).
 
 ```json
 {
@@ -79,7 +80,7 @@ replaces the edition for `date`, then emails active subscribers **once per date*
       "remote": false
     }
   ],
-  "notify": true,
+  "notify": false,
   "resendEmail": false
 }
 ```
@@ -87,7 +88,8 @@ replaces the edition for `date`, then emails active subscribers **once per date*
 - `date` defaults to today in IST. `category`: `models` | `tools` | `research` | `business` | `tech`.
 - Up to 40 news items and 60 jobs. Items without a title or an http(s) URL
   (or jobs without a company) are skipped and listed in `skippedItems`.
-- `notify: false` skips the email; `resendEmail: true` emails a date again.
+- `notify` defaults to `false` (no email). `notify: true` emails active subscribers
+  once per date; add `resendEmail: true` to email a date again.
 - Returns `201` (new) or `200` (replaced) with `{ ok, date, news, jobs, skippedItems, email }`.
 
 ### `DELETE /api/ai-daily/{YYYY-MM-DD}`

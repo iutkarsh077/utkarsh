@@ -3,7 +3,7 @@
 # Triggered by a repository_dispatch event (type "publish-ai-daily") whose
 # client_payload.digest is the JSON body described in docs/ai-daily.md. The
 # daily scheduled Claude task sends this event; nothing is committed to the repo.
-# Publishing also emails the edition to active subscribers (once per date).
+# Subscribers are not emailed unless the digest sets "notify": true.
 #
 # Required secret:  AI_DAILY_API_KEY, or BLOG_API_KEY (same value as in Vercel)
 # Optional variable: BLOG_SITE_URL (defaults to https://utkarsh-human.vercel.app)

@@ -29,7 +29,7 @@ a macos sierra 10.12 themed desktop with:
 **ai daily** - a daily edition of ai & tech news and it job openings, for email subscribers
 - a scheduled claude task researches the day's news and jobs and publishes them through a key-protected api (see `docs/ai-daily.md`)
 - visitors subscribe with their email (double opt-in via gmail smtp + nodemailer) to unlock the content
-- subscribers also get each edition by email, with one-click unsubscribe
+- editions are not emailed by default; a publish can opt in with `"notify": true` (one-click unsubscribe included)
 
 **messages** - imessage clone with ai-powered conversations
 - chat with ai contacts that have unique personalities (powered by gpt)
