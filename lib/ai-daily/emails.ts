@@ -41,7 +41,7 @@ export function confirmationEmail(email: string, confirmToken: string): Outgoing
 <h1 style="font-size:22px;margin:0 0 12px">Confirm your AI Daily subscription</h1>
 <p style="font-size:15px;line-height:1.6;margin:0 0 20px">Tap the button to unlock today's AI &amp; tech news and IT job openings on ${escapeHtml(
     siteConfig.name
-  )}'s site. A new edition is posted there every morning.</p>
+  )}'s site. A new edition is posted there every 3 days.</p>
 <a href="${link}" style="display:inline-block;background:#0A7CFF;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:10px">Confirm and unlock</a>
 <p style="font-size:13px;color:#86868b;line-height:1.5;margin:20px 0 0">The link works for 3 days. Open it in the browser where you want to read AI Daily.</p>`;
   return {

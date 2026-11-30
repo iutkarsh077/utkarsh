@@ -112,10 +112,11 @@ jq -n --slurpfile d digest.json '{event_type:"publish-ai-daily", client_payload:
 
 `client_payload` may have at most 10 top-level properties, so the whole edition goes under one `digest` key. Keep editions compact (short summaries, the caps above).
 
-## The daily scheduled task
+## The scheduled task
 
-A scheduled Claude task runs every morning (IST). It searches the web for the
-last day's AI and tech news and for new IT job openings in India and remote,
+A scheduled Claude task runs every 3 days at about 3:35 AM IST (on the 3rd, 6th,
+9th … 30th of each month). It searches the web for the AI and tech news since the
+last edition and for new IT job openings in India and remote,
 writes short summaries in its own words with links to the sources, and sends
 the dispatch above. To change what it covers, edit the scheduled task's prompt
 in Claude, not this repo.

@@ -180,7 +180,7 @@ export function AiDailyApp({ isMobile = false, inShell = false }: AiDailyAppProp
         <p className="px-4 py-8 text-center text-sm text-muted-foreground">Couldn&apos;t load AI Daily. Try again later.</p>
       )}
       {listState === "ready" && editions.length === 0 && (
-        <p className="px-4 py-8 text-center text-sm text-muted-foreground">The first edition arrives tomorrow morning.</p>
+        <p className="px-4 py-8 text-center text-sm text-muted-foreground">The first edition is on its way.</p>
       )}
       <ul className="px-2 pb-2">
         {editions.map((edition) => {
@@ -272,7 +272,7 @@ export function AiDailyApp({ isMobile = false, inShell = false }: AiDailyAppProp
       <div data-app="ai-daily" className="flex h-full flex-col bg-background text-foreground">
         <div className="px-4 pb-3 pt-4">
           <h1 className="text-3xl font-bold">AI Daily</h1>
-          <p className="text-sm text-muted-foreground">AI &amp; tech news and IT jobs, every morning</p>
+          <p className="text-sm text-muted-foreground">AI &amp; tech news and IT jobs, every 3 days</p>
         </div>
         {bannerView}
         <ScrollArea className="flex-1" isMobile viewportClassName={FULL_WIDTH_VIEWPORT}>

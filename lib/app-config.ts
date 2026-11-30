@@ -54,7 +54,7 @@ export const APPS: AppConfig[] = [
     id: "ai-daily",
     name: "AI Daily",
     icon: "/ai-daily.png",
-    description: "Daily AI & tech news and IT jobs, for subscribers",
+    description: "AI & tech news and IT jobs every 3 days, for subscribers",
     provenance: { agent: "Claude", circa: "November 2026" },
     accentColor: "#0A7CFF",
     defaultPosition: { x: 140, y: 70 },

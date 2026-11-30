@@ -91,7 +91,7 @@ export function SubscribeGate({ isMobile, newsCount, jobCount }: SubscribeGatePr
               </div>
               <h2 className="mb-1 text-lg font-semibold">Subscribe to read AI Daily</h2>
               <p className="mb-4 text-sm text-muted-foreground">
-                New AI models and tools, tech news and fresh IT job openings, collected every morning. Free. {counts}
+                New AI models and tools, tech news and fresh IT job openings, with a new edition every 3 days. Free. {counts}
               </p>
               <form onSubmit={handleSubmit} className="flex flex-col gap-2">
                 <label htmlFor="ai-daily-email" className="sr-only">
