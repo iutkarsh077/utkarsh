@@ -335,7 +335,7 @@ export function BlogApp({ isMobile = false, inShell = false }: BlogAppProps) {
       <div data-app="blog" className="flex h-full flex-col bg-background text-foreground">
         <div className="px-4 pb-2 pt-4">
           <h1 className="text-3xl font-bold">Blog</h1>
-          <p className="text-sm text-muted-foreground">Daily notes on web dev, tech, DSA and what I&apos;m building</p>
+          <p className="text-sm text-muted-foreground">Daily notes on AI, web dev, DSA and what I&apos;m building</p>
         </div>
         {searchAndFilters}
         <ScrollArea className="flex-1" isMobile viewportClassName={FULL_WIDTH_VIEWPORT}>

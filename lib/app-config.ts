@@ -41,7 +41,7 @@ export const APPS: AppConfig[] = [
     id: "blog",
     name: "Blog",
     icon: "/blog.png",
-    description: "Daily posts on web dev, tech, DSA and projects",
+    description: "Daily posts on AI, web dev, tech, DSA and projects",
     provenance: { agent: "Claude", circa: "November 2026" },
     accentColor: "#0A7CFF",
     defaultPosition: { x: 120, y: 60 },
